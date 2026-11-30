@@ -1,0 +1,15 @@
+# Data and model weights are too large for GitHub
+data/
+checkpoints/
+*.exr
+*.npz
+*.pt
+*.pth
+# Python / OS clutter
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+wandb/
