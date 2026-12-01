@@ -12,7 +12,7 @@ python -m venv .venv
 ```
 
 These three packages are sufficient for rendering and packing. Install
-`requirements.txt` later for training and the demo, which are still placeholders.
+PyTorch for training; `requirements.txt` also includes evaluation and demo dependencies.
 
 ## First test (Windows PowerShell)
 
@@ -51,6 +51,17 @@ Install PyTorch in your Python environment (`python -m pip install torch`).
 Then run `python -m src.dataset inspect --data data/test/npz` to check the
 rendered sample. See [the data pipeline guide](docs/DATA_PIPELINE.md) for
 scene splits, training-loader examples, input formats, and tests.
+
+## Train a model
+
+After generating enough scenes and creating a split manifest, run:
+
+```powershell
+python -m src.train --data data/npz --manifest data/splits.json --out checkpoints/unet-v1
+```
+
+See [the training guide](docs/TRAINING.md) for device setup, all three model
+architectures, ablations, saved checkpoints, and verification commands.
 
 ## Verified render smoke test
 

@@ -5,8 +5,8 @@
 ## What it Does
 Blender Cycles generates noisy and high-sample reference renders, albedo and
 normal buffers, and an OIDN comparison baseline. The rendering and packing
-pipeline and PyTorch data loader work; model training, evaluation, and the web
-demo are still to be built.
+pipeline, PyTorch data loader, three denoiser architectures, and training loop
+work. Final held-out evaluation and the web demo are still to be built.
 
 ## Quick Start
 Follow [SETUP.md](SETUP.md) to install dependencies and run a one-scene test:
@@ -20,6 +20,18 @@ The [data pipeline guide](docs/DATA_PIPELINE.md) covers reproducible scene split
 aligned random crops and flips, HDR input preparation, and RGB-only or helper-buffer
 inputs. Check a packed sample with `python -m src.dataset inspect --data data/test/npz`.
 Run the data contract tests with `python -m unittest discover -s tests -v`.
+
+## Models and Training
+
+Train a plain CNN, U-Net, or U-Net with attention using the
+[training guide](docs/TRAINING.md). The trainer supports helper-buffer and loss
+ablations, augmentation, dropout, early stopping, learning-rate scheduling,
+CSV learning curves, and reloadable best/last checkpoints. A full training
+dataset and final evaluation are still needed; smoke tests are not model results.
+
+```powershell
+python -m src.train --data data/npz --manifest data/splits.json --out checkpoints/unet-v1 --architecture unet
+```
 
 ## Video Links
 - Demo video: <!-- link -->
