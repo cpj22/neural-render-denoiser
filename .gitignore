@@ -13,3 +13,5 @@ venv/
 .ipynb_checkpoints/
 .DS_Store
 wandb/
+# Generated GPU kernel cache
+optix7cache.db
