@@ -45,7 +45,14 @@ Use `--start 20 --num 20` for the next 20 scenes. GPU selection is automatic
 with CPU fallback; the render log reports the device selected.
 Data and generated GPU cache files are excluded from Git.
 
-## Verified smoke test
+## Load data for training
+
+Install PyTorch in your Python environment (`python -m pip install torch`).
+Then run `python -m src.dataset inspect --data data/test/npz` to check the
+rendered sample. See [the data pipeline guide](docs/DATA_PIPELINE.md) for
+scene splits, training-loader examples, input formats, and tests.
+
+## Verified render smoke test
 
 A one-scene test completed on Windows with Blender 4.5.17 LTS and an NVIDIA
 RTX 4070 Ti SUPER (OptiX). All five packed arrays had shape `(64, 64, 3)`
