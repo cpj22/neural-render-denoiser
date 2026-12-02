@@ -15,3 +15,5 @@ venv/
 wandb/
 # Generated GPU kernel cache
 optix7cache.db
+# Generated evaluation tables and images (copy selected final results intentionally)
+reports/

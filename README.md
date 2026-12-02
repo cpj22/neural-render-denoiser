@@ -6,7 +6,7 @@
 Blender Cycles generates noisy and high-sample reference renders, albedo and
 normal buffers, and an OIDN comparison baseline. The rendering and packing
 pipeline, PyTorch data loader, three denoiser architectures, and training loop
-work. Final held-out evaluation and the web demo are still to be built.
+and evaluation reports work. Full dataset experiments and the web demo remain.
 
 ## Quick Start
 Follow [SETUP.md](SETUP.md) to install dependencies and run a one-scene test:
@@ -38,7 +38,17 @@ python -m src.train --data data/npz --manifest data/splits.json --out checkpoint
 - Technical walkthrough: <!-- link -->
 
 ## Evaluation
-<!-- Results tables (PSNR / SSIM / LPIPS vs. baselines and OIDN), ablations, figures. -->
+
+The [evaluation guide](docs/EVALUATION.md) covers PSNR, SSIM, and pretrained
+LPIPS comparisons against noisy input, Gaussian blur, and OIDN, plus per-scene
+tables, timing, and worst-case crops. Compare multiple checkpoints in one run.
+
+```powershell
+python -m src.evaluate --data data/npz --manifest data/splits.json --checkpoint unet=checkpoints/unet-v1/best.pt --out reports/unet-test
+```
+
+The evaluation pipeline has been smoke-tested. Final results on a representative
+held-out dataset have not yet been produced; smoke-test scores are not final results.
 
 ## Individual Contributions
 - **<your name>:** data generation pipeline (Blender), ...

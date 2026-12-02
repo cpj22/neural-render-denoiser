@@ -63,6 +63,19 @@ python -m src.train --data data/npz --manifest data/splits.json --out checkpoint
 See [the training guide](docs/TRAINING.md) for device setup, all three model
 architectures, ablations, saved checkpoints, and verification commands.
 
+## Evaluate a model
+
+Install metric dependencies with `python -m pip install scipy scikit-image pillow lpips`.
+After model selection on validation, run:
+
+```powershell
+python -m src.evaluate --data data/npz --manifest data/splits.json --checkpoint unet=checkpoints/unet-v1/best.pt --out reports/unet-test
+```
+
+The first LPIPS run downloads pretrained weights into `data/metric-cache/`.
+See [the evaluation guide](docs/EVALUATION.md) for metric definitions,
+multi-model comparisons, report files, and offline options.
+
 ## Verified render smoke test
 
 A one-scene test completed on Windows with Blender 4.5.17 LTS and an NVIDIA

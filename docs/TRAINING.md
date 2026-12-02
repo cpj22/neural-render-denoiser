@@ -148,8 +148,9 @@ Tests cover all architectures and channel counts, odd output sizes, finite
 gradients (including attention), loss behavior, learning on a tiny controlled
 fixture, early stopping, best-checkpoint selection/reloading, and avoiding
 test pixels. Synthetic fixtures check mechanics, not denoising quality.
-Final dataset training and quantitative held-out evaluation remain separate
-work; the existing `src/evaluate.py` is still a placeholder.
+Final dataset training and quantitative held-out experiments remain separate
+work. The implemented [evaluation pipeline](EVALUATION.md) produces the
+comparison tables and figures after training.
 
 An additional Windows CPU smoke run used three actual 64x64 Blender scenes
 (4 noisy samples, 64 reference samples), split into one scene per set. The

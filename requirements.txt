@@ -4,6 +4,7 @@ OpenEXR
 pillow
 matplotlib
 scikit-image
+scipy
 lpips
 gradio
 tqdm
