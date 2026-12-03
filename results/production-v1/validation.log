@@ -1,0 +1,3 @@
+Validated 500 scenes
+{'input': (1, 9, 128, 128), 'target': (1, 3, 128, 128), 'noisy': (1, 3, 128, 128), 'albedo': (1, 3, 128, 128), 'normal': (1, 3, 128, 128), 'oidn': (1, 3, 128, 128), 'clean': (1, 3, 128, 128)}
+All scenes inspected without a split

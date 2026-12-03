@@ -1,0 +1,27 @@
+{
+  "criterion": "Lowest validation L1 in log1p radiance; test not used",
+  "selected_model": "unet",
+  "runs": {
+    "cnn": {
+      "best_epoch": 25,
+      "best_val_loss": 0.009799539970699697,
+      "epochs_completed": 30,
+      "stopped_early": false,
+      "device": "cuda"
+    },
+    "unet": {
+      "best_epoch": 29,
+      "best_val_loss": 0.009066693533677608,
+      "epochs_completed": 30,
+      "stopped_early": false,
+      "device": "cuda"
+    },
+    "attention_unet": {
+      "best_epoch": 28,
+      "best_val_loss": 0.009999163504689932,
+      "epochs_completed": 30,
+      "stopped_early": false,
+      "device": "cuda"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+test_crop_and_flip_preserve_pass_alignment (test_dataset.DatasetTests.test_crop_and_flip_preserve_pass_alignment) ... ok
+test_evaluation_is_deterministic_and_training_can_repeat (test_dataset.DatasetTests.test_evaluation_is_deterministic_and_training_can_repeat) ... ok
+test_invalid_samples_fail_with_a_reason (test_dataset.DatasetTests.test_invalid_samples_fail_with_a_reason) ... ok
+test_manifest_rejects_leakage_and_missing_files (test_dataset.DatasetTests.test_manifest_rejects_leakage_and_missing_files) ... ok
+test_reference_and_baseline_never_enter_inputs (test_dataset.DatasetTests.test_reference_and_baseline_never_enter_inputs) ... ok
+test_seeded_loader_reproduces_order_and_crops (test_dataset.DatasetTests.test_seeded_loader_reproduces_order_and_crops) ... ok
+test_splits_are_disjoint_repeatable_and_frozen (test_dataset.DatasetTests.test_splits_are_disjoint_repeatable_and_frozen) ... ok
+test_windows_worker_loading (test_dataset.DatasetTests.test_windows_worker_loading) ... ok
+Evaluated 1/1: scene00000
+Saved evaluation to C:\Users\kevin\AppData\Local\Temp\tmpx5i08fgl\report
+test_baseline_report_uses_only_selected_scenes (test_evaluation.EvaluationTests.test_baseline_report_uses_only_selected_scenes) ... ok
+test_invalid_sizes_do_not_silently_resize_for_lpips (test_evaluation.EvaluationTests.test_invalid_sizes_do_not_silently_resize_for_lpips) ... ok
+Evaluated 1/1: scene00000
+Saved evaluation to C:\Users\kevin\AppData\Local\Temp\tmpkmgyx633\report
+test_rgb_and_aux_checkpoints_match_noisy_at_initialization (test_evaluation.EvaluationTests.test_rgb_and_aux_checkpoints_match_noisy_at_initialization) ... ok
+test_gaussian_filters_space_without_channel_mixing (test_evaluation.MetricTests.test_gaussian_filters_space_without_channel_mixing) ... ok
+test_lpips_adapter_scales_rgb_and_disables_gradients (test_evaluation.MetricTests.test_lpips_adapter_scales_rgb_and_disables_gradients) ... ok
+test_metric_identity_and_known_psnr (test_evaluation.MetricTests.test_metric_identity_and_known_psnr) ... ok
+test_summary_weights_scenes_equally (test_evaluation.MetricTests.test_summary_weights_scenes_equally) ... ok
+test_tonemap_preserves_hdr_and_rejects_bad_pixels (test_evaluation.MetricTests.test_tonemap_preserves_hdr_and_rejects_bad_pixels) ... ok
+test_all_models_preserve_odd_dimensions_and_backpropagate (test_training.ModelTests.test_all_models_preserve_odd_dimensions_and_backpropagate) ... ok
+test_attention_and_encoder_learn_after_first_update (test_training.ModelTests.test_attention_and_encoder_learn_after_first_update) ... ok
+test_bad_configuration_and_input (test_training.ModelTests.test_bad_configuration_and_input) ... ok
+test_ssim_and_tonemap_contract (test_training.ModelTests.test_ssim_and_tonemap_contract) ... ok
+Device: cpu; model: cnn; parameters: 1083
+Epoch 1: train=0.182657 val=0.157673 lr=0.01
+Epoch 2: train=0.142926 val=0.107931 lr=0.01
+Epoch 3: train=0.083995 val=0.021484 lr=0.01
+Epoch 4: train=0.031207 val=0.027623 lr=0.01
+Epoch 5: train=0.017136 val=0.009678 lr=0.01
+Epoch 6: train=0.007483 val=0.006028 lr=0.01
+Epoch 7: train=0.006636 val=0.005910 lr=0.01
+Epoch 8: train=0.004180 val=0.003041 lr=0.01
+Device: cpu; model: cnn; parameters: 1083
+Epoch 1: train=0.182657 val=0.157673 lr=0.01
+Epoch 2: train=0.142926 val=0.107931 lr=0.01
+Early stopping: validation improvement below min_delta.
+test_training_saves_best_model_and_reduces_loss (test_training.ModelTests.test_training_saves_best_model_and_reduces_loss) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 4.555s
+
+OK

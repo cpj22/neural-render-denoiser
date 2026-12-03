@@ -6,7 +6,8 @@
 Blender Cycles generates noisy and high-sample reference renders, albedo and
 normal buffers, and an OIDN comparison baseline. The rendering and packing
 pipeline, PyTorch data loader, three denoiser architectures, and training loop
-and evaluation reports work. Full dataset experiments and the web demo remain.
+and evaluation reports work. An initial 500-scene GPU training experiment is
+complete; the web demo remains to be built.
 
 ## Quick Start
 Follow [SETUP.md](SETUP.md) to install dependencies and run a one-scene test:
@@ -47,8 +48,13 @@ tables, timing, and worst-case crops. Compare multiple checkpoints in one run.
 python -m src.evaluate --data data/npz --manifest data/splits.json --checkpoint unet=checkpoints/unet-v1/best.pt --out reports/unet-test
 ```
 
-The evaluation pipeline has been smoke-tested. Final results on a representative
-held-out dataset have not yet been produced; smoke-test scores are not final results.
+See [the initial experiment results](results/production-v1/README.md): 500
+procedural scenes split 400/50/50, with all three models trained on the GPU.
+The validation-selected U-Net achieved 36.803 dB mean test PSNR versus 31.249
+dB for noisy input, across 50 held-out scenes. OIDN remained stronger at
+40.761 dB. The report includes all three metrics, learning curves, failure
+examples, settings, and limits. These are one-seed synthetic-scene results,
+not a claim of generalization to arbitrary rendering workloads.
 
 ## Individual Contributions
 - **<your name>:** data generation pipeline (Blender), ...

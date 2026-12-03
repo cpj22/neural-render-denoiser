@@ -1,0 +1,18 @@
+{
+  "source_hashes_unchanged": {
+    "blender\\render_dataset.py": true,
+    "blender\\extract_passes.py": true,
+    "src\\dataset.py": true,
+    "src\\model.py": true,
+    "src\\train.py": true,
+    "src\\evaluate.py": true
+  },
+  "packed_samples": 500,
+  "split_counts": {
+    "train": 400,
+    "val": 50,
+    "test": 50
+  },
+  "tests_passed": 21,
+  "cuda_forward_backward": "passed before training"
+}

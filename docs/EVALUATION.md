@@ -130,8 +130,9 @@ output, and preview generation. The pretrained LPIPS path was additionally
 exercised on the actual tiny Blender smoke dataset and the three-epoch
 attention checkpoint on CPU, writing `reports/evaluation-smoke/` locally.
 That report uses one held-out scene and a 64-sample reference; it verifies
-the implementation and is not the final project evaluation. CUDA/MPS
-evaluation has not been tested in this change.
+the implementation and is not the final project evaluation. The subsequent
+[production-v1 experiment](../results/production-v1/README.md) evaluated all
+three models on 50 held-out scenes using CUDA. MPS remains untested.
 
 For submission, train on a sufficient dataset, freeze the final setup, and
 evaluate a representative held-out set with the intended 512-sample reference.

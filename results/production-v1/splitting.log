@@ -1,0 +1,2 @@
+{'train': 400, 'val': 50, 'test': 50}
+Saved C:\Users\kevin\OneDrive\Documents\GitHub\neural-render-denoiser\data\production-v1\splits.json

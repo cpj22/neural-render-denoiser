@@ -1,0 +1,57 @@
+[
+  {
+    "scene": "scene10140",
+    "method": "attention_unet",
+    "psnr": 28.88454264245143,
+    "image": "previews/scene10140.png",
+    "crop": {
+      "left": 96,
+      "top": 42,
+      "size": 32
+    }
+  },
+  {
+    "scene": "scene10357",
+    "method": "attention_unet",
+    "psnr": 29.4701071784339,
+    "image": "previews/scene10357.png",
+    "crop": {
+      "left": 52,
+      "top": 82,
+      "size": 32
+    }
+  },
+  {
+    "scene": "scene10110",
+    "method": "attention_unet",
+    "psnr": 30.265423533805933,
+    "image": "previews/scene10110.png",
+    "crop": {
+      "left": 16,
+      "top": 28,
+      "size": 32
+    }
+  },
+  {
+    "scene": "scene10142",
+    "method": "attention_unet",
+    "psnr": 30.792141715372846,
+    "image": "previews/scene10142.png",
+    "crop": {
+      "left": 23,
+      "top": 93,
+      "size": 32
+    }
+  },
+  {
+    "scene": "scene10327",
+    "method": "attention_unet",
+    "psnr": 30.92152552776262,
+    "image": "previews/scene10327.png",
+    "crop": {
+      "left": 79,
+      "top": 55,
+      "size": 32
+    }
+  }
+]

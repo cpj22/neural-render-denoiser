@@ -1,0 +1,3 @@
+packed 500 scenes -> data/production-v1/npz
+sanity check (tonemapped PSNR vs clean): noisy 30.89 dB, OIDN 40.44 dB  (OIDN should be clearly higher)
+preview columns: noisy | albedo | normal | OIDN | clean

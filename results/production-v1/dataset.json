@@ -1,0 +1,27 @@
+{
+  "scenes": 500,
+  "packed_bytes": 117813466,
+  "raw_exr_bytes": 104300352,
+  "format": "Five float16 HWC RGB arrays per NPZ",
+  "resolution": [
+    128,
+    128
+  ],
+  "noisy_spp": 4,
+  "reference_spp": 512,
+  "blender_version": "4.5.17 LTS",
+  "render_device": "NVIDIA RTX 4070 Ti SUPER via OptiX",
+  "train_device": "NVIDIA RTX 4070 Ti SUPER via CUDA",
+  "scene_seed_range": [
+    10000,
+    10499
+  ],
+  "generator_randomization": [
+    "camera position and lens",
+    "primitive count, type, size and pose",
+    "diffuse/glossy/metal/glass materials and procedural textures",
+    "light type, count, position, color and intensity",
+    "world illumination"
+  ],
+  "validation": "All 500 files validated for keys, matching shape, floating dtype and finite pixels"
+}

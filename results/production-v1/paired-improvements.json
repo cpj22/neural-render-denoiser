@@ -1,0 +1,17 @@
+{
+  "cnn": {
+    "mean_psnr_gain_db": 5.1857391859261535,
+    "scenes_with_positive_psnr_gain": 50,
+    "scenes": 50
+  },
+  "unet": {
+    "mean_psnr_gain_db": 5.553928263655837,
+    "scenes_with_positive_psnr_gain": 50,
+    "scenes": 50
+  },
+  "attention_unet": {
+    "mean_psnr_gain_db": 5.165666491500357,
+    "scenes_with_positive_psnr_gain": 50,
+    "scenes": 50
+  }
+}

@@ -1,0 +1,55 @@
+C:\Users\kevin\Documents\Codex\2026-11-30\https-github-com-cpj22-neural-render\work\render-env\Lib\site-packages\torchvision\models\_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+C:\Users\kevin\Documents\Codex\2026-11-30\https-github-com-cpj22-neural-render\work\render-env\Lib\site-packages\torchvision\models\_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Evaluated 1/50: scene10036
+Evaluated 2/50: scene10331
+Evaluated 3/50: scene10349
+Evaluated 4/50: scene10470
+Evaluated 5/50: scene10136
+Evaluated 6/50: scene10343
+Evaluated 7/50: scene10107
+Evaluated 8/50: scene10181
+Evaluated 9/50: scene10189
+Evaluated 10/50: scene10083
+Evaluated 11/50: scene10186
+Evaluated 12/50: scene10325
+Evaluated 13/50: scene10232
+Evaluated 14/50: scene10454
+Evaluated 15/50: scene10447
+Evaluated 16/50: scene10051
+Evaluated 17/50: scene10478
+Evaluated 18/50: scene10444
+Evaluated 19/50: scene10148
+Evaluated 20/50: scene10395
+Evaluated 21/50: scene10116
+Evaluated 22/50: scene10338
+Evaluated 23/50: scene10023
+Evaluated 24/50: scene10035
+Evaluated 25/50: scene10360
+Evaluated 26/50: scene10098
+Evaluated 27/50: scene10295
+Evaluated 28/50: scene10185
+Evaluated 29/50: scene10316
+Evaluated 30/50: scene10321
+Evaluated 31/50: scene10424
+Evaluated 32/50: scene10150
+Evaluated 33/50: scene10282
+Evaluated 34/50: scene10040
+Evaluated 35/50: scene10193
+Evaluated 36/50: scene10063
+Evaluated 37/50: scene10274
+Evaluated 38/50: scene10235
+Evaluated 39/50: scene10373
+Evaluated 40/50: scene10022
+Evaluated 41/50: scene10413
+Evaluated 42/50: scene10135
+Evaluated 43/50: scene10309
+Evaluated 44/50: scene10176
+Evaluated 45/50: scene10433
+Evaluated 46/50: scene10183
+Evaluated 47/50: scene10049
+Evaluated 48/50: scene10194
+Evaluated 49/50: scene10480
+Evaluated 50/50: scene10490
+Saved evaluation to reports\production-v1-val

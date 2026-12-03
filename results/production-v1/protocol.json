@@ -1,0 +1,53 @@
+{
+  "dataset": {
+    "directory": "data/production-v1",
+    "scene_indices": [
+      10000,
+      10499
+    ],
+    "scenes": 500,
+    "resolution": [
+      128,
+      128
+    ],
+    "noisy_spp": 4,
+    "reference_spp": 512,
+    "split_seed": 42,
+    "train": 400,
+    "val": 50,
+    "test": 50
+  },
+  "training": {
+    "architectures": [
+      "cnn",
+      "unet",
+      "attention_unet"
+    ],
+    "epochs_max": 30,
+    "patience": 8,
+    "width": 16,
+    "patch_size": 64,
+    "patches_per_scene": 4,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "dropout": 0.1,
+    "loss": "l1",
+    "augmentation": true,
+    "seed": 42,
+    "workers": 0
+  },
+  "selection": "Lowest full-frame validation L1 loss; all three predetermined architectures reported on test. No test-driven tuning.",
+  "limits": [
+    "One training seed",
+    "Synthetic procedural scenes at 128x128",
+    "Finite 512-sample references; not noise-free ground truth"
+  ],
+  "source_sha256": {
+    "blender\\render_dataset.py": "daec889978d90d31004cc8a7f758d5679aa1140ddc5d8099b095fdf9f6f5010b",
+    "blender\\extract_passes.py": "57f8b2c6cf01db555f440159c736a307c13ed8b57a97824a6dbdb15d2c3dedd9",
+    "src\\dataset.py": "651fb2e5630a529599aea1e1ba353a88e3abc935b6043a3550ba2c84b8e603e2",
+    "src\\model.py": "890dacdd5dbde4c38100cd88a2016ae5a5fc4c23503f00e62fb3a1ed8c09dc4c",
+    "src\\train.py": "5eec45563a9b8d23e862c430f9cb64fbc832dcaa4340cdfe6846ba6ea106dcc9",
+    "src\\evaluate.py": "d287579b0ca7e84b96f7ecf49acb4ac4e7f0ea2acdca6e2f0389adf6ba2ce529"
+  }
+}

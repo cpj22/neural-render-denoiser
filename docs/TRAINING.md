@@ -47,8 +47,9 @@ python -m src.train --data data/npz --manifest data/splits.json --out checkpoint
 The default device is CUDA if available, otherwise Apple MPS, otherwise CPU.
 Use `--device cpu`, `--device cuda`, or `--device mps` to select explicitly;
 an unavailable requested accelerator gives an error. The startup log and
-saved config record the actual device. GPU/MPS execution has not been tested
-by this change; the training smoke tests ran on CPU.
+saved config record the actual device. Initial smoke tests ran on CPU;
+[production-v1](../results/production-v1/README.md) subsequently exercised all
+three models on an RTX 4070 Ti SUPER with CUDA. MPS remains untested.
 
 Important options:
 
