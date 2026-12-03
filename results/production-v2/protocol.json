@@ -1,0 +1,47 @@
+{
+  "valid_scenes": 1202,
+  "resolution": [
+    256,
+    256
+  ],
+  "split": {
+    "train": 962,
+    "val": 120,
+    "test": 120
+  },
+  "excluded": [
+    "scene01202.npz"
+  ],
+  "noisy_spp": null,
+  "reference_spp": null,
+  "sampling_note": "Partner render sample counts were not supplied; do not assume v1 counts.",
+  "model": "unet",
+  "initialization": "Fresh seeded initialization, not fine-tuning",
+  "training": {
+    "epochs": 30,
+    "patience": 8,
+    "width": 16,
+    "patch_size": 64,
+    "patches_per_scene": 4,
+    "batch_size": 16,
+    "lr": 0.001,
+    "dropout": 0.1,
+    "loss": "l1",
+    "seed": 42,
+    "device": "cuda",
+    "cache_data": true
+  },
+  "comparison": "Frozen v1 U-Net and validation-selected v2 U-Net on the same new 120-scene 256x256 test split; no test-based tuning",
+  "confounds": [
+    "More unique training scenes",
+    "Higher source image resolution",
+    "More optimizer updates at same epoch count",
+    "Partner render sampling settings unconfirmed"
+  ],
+  "source_sha256": {
+    "src\\train.py": "da5722ceef071be75ef5a745d6ffab7f7215d1ca43929df6e6a5047cfb0c3d9b",
+    "src\\model.py": "890dacdd5dbde4c38100cd88a2016ae5a5fc4c23503f00e62fb3a1ed8c09dc4c",
+    "src\\dataset.py": "73d09ce4e2781a26305c4d5d7185088428bdc6be3590f301b314427ab0a5a255",
+    "src\\evaluate.py": "5527ec8997ab742ff98fa6f99c9e9f6e5e2ad38d939232eec030bd784c27e34e"
+  }
+}

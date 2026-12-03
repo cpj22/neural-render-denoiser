@@ -1,0 +1,7 @@
+{
+  "best_epoch": 30,
+  "best_val_loss": 0.0073614036543100765,
+  "epochs_completed": 30,
+  "stopped_early": false,
+  "device": "cuda"
+}

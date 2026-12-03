@@ -1,0 +1,20 @@
+{
+  "psnr": {
+    "mean_v2_minus_v1": 0.1867666173390986,
+    "median_v2_minus_v1": 0.12517933534206804,
+    "improved_scenes": 85,
+    "scenes": 120
+  },
+  "ssim": {
+    "mean_v2_minus_v1": 0.0021280489625554078,
+    "median_v2_minus_v1": 0.001029567634324824,
+    "improved_scenes": 100,
+    "scenes": 120
+  },
+  "lpips": {
+    "mean_v2_minus_v1": -0.0065884870030762,
+    "median_v2_minus_v1": -0.003660078626126051,
+    "improved_scenes": 93,
+    "scenes": 120
+  }
+}

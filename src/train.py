@@ -107,6 +107,8 @@ def validate_args(args):
 
 def train(args):
     validate_args(args)
+    if args.cache_data and args.workers != 0:
+        raise ValueError("Use --workers 0 with --cache-data to avoid duplicating the RAM cache.")
     device = choose_device(args.device)
     random.seed(args.seed)
     np.random.seed(args.seed)
@@ -118,8 +120,9 @@ def train(args):
         splits["train"], training=True, patch_size=args.patch_size,
         augment=not args.no_augment, use_aux=not args.rgb_only,
         patches_per_scene=args.patches_per_scene,
+        cache_data=args.cache_data,
     )
-    val_data = DenoisingDataset(splits["val"], use_aux=not args.rgb_only)
+    val_data = DenoisingDataset(splits["val"], use_aux=not args.rgb_only, cache_data=args.cache_data)
     # Validate dimensions and all selected data before creating run artifacts.
     for dataset in (train_data, val_data):
         for index in range(len(dataset.files)):
@@ -205,6 +208,7 @@ def parse_args(argv=None):
     parser.add_argument("--device", choices=("auto", "cpu", "cuda", "mps"), default="auto")
     parser.add_argument("--rgb-only", action="store_true")
     parser.add_argument("--no-augment", action="store_true")
+    parser.add_argument("--cache-data", action="store_true", help="Cache float32 samples in RAM; requires workers=0")
     return parser.parse_args(argv)
 
 

@@ -48,6 +48,22 @@ included. Omit all `--checkpoint` arguments for a baselines-only report.
 The Gaussian filter runs on linear RGB, with sigma 1 by default, reflect
 boundaries, truncate 3, and no color-channel mixing. Use `--sigma` to change it.
 
+### Comparing dataset iterations on a common test set
+
+When v1 and v2 were trained on different scene lists, their split manifests
+cannot be identical. Use `--external-test` with a fixed common `--split test`
+manifest to compare saved checkpoints on exactly the same images. The default
+strict matching remains unchanged. External-test mode still requires every
+checkpoint's adjacent training manifest and rejects any selected test scene
+name that occurs in that checkpoint's training or validation groups. It is
+for evaluation only and cannot be used to compare validation splits.
+
+This check uses scene filenames as identifiers. It does not detect renamed
+duplicates or different views of the same underlying scene. Verify provenance
+and scene grouping separately, and retain data hashes. Do not compare v1's
+old 128x128 scores directly with v2 scores on different 256x256 scenes as
+evidence of improvement; rerun both frozen models on the same held-out set.
+
 ## Metrics and their exact meaning
 
 For every method and the reference, negative radiance is clamped to zero,

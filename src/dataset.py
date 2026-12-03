@@ -111,7 +111,7 @@ class DenoisingDataset(Dataset):
     """
 
     def __init__(self, files, training=False, patch_size=None, augment=False,
-                 use_aux=True, patches_per_scene=1):
+                 use_aux=True, patches_per_scene=1, cache_data=False):
         self.files = [Path(p) for p in files]
         if not self.files:
             raise ValueError("Dataset must contain at least one scene.")
@@ -126,13 +126,20 @@ class DenoisingDataset(Dataset):
         self.augment = augment
         self.use_aux = use_aux
         self.patches_per_scene = patches_per_scene
+        self.cache_data = cache_data
+        self._cache = {}
 
     def __len__(self):
         return len(self.files) * self.patches_per_scene
 
     def __getitem__(self, index):
         path = self.files[index // self.patches_per_scene]
-        arrays = load_sample(path)
+        if self.cache_data:
+            if path not in self._cache:
+                self._cache[path] = load_sample(path)
+            arrays = self._cache[path]
+        else:
+            arrays = load_sample(path)
         h, w, _ = arrays["noisy"].shape
         if self.patch_size is not None:
             size = self.patch_size

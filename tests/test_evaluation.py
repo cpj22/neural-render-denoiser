@@ -12,7 +12,7 @@ import torch
 
 from src.baselines import gaussian_blur
 from src.dataset import KEYS, create_splits
-from src.evaluate import checkpoint_specs, evaluate, parse_args, summarize
+from src.evaluate import checkpoint_specs, evaluate, parse_args, summarize, verify_checkpoint_split
 from src.metrics import LPIPSMetric, image_scores, tonemap
 from src.model import Denoiser
 
@@ -153,6 +153,21 @@ class EvaluationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "64x64"):
             evaluate(args)
         self.assertFalse(Path(args.out).exists())
+
+    def test_external_test_rejects_training_and_validation_overlap(self):
+        from src.dataset import read_splits
+        checkpoint = self.root / "best.pt"
+        splits = read_splits(self.data, self.manifest)
+        verify_checkpoint_split(checkpoint, splits, self.data, external_test=True)
+        for group in ("train", "val"):
+            mixed = dict(splits)
+            mixed["test"] = splits[group]
+            with self.assertRaisesRegex(ValueError, "overlaps"):
+                verify_checkpoint_split(checkpoint, mixed, self.data, external_test=True)
+        args = self.args()
+        args.external_test, args.split = True, "val"
+        with self.assertRaisesRegex(ValueError, "restricted"):
+            evaluate(args)
 
 
 if __name__ == "__main__":

@@ -65,6 +65,7 @@ Important options:
 | `--patience` | 10 | Epochs without meaningful validation improvement before stopping |
 | `--min-delta` | 0.00001 | Required cumulative improvement for resetting early-stop patience |
 | `--workers` | 0 | Loader processes; 0 is simplest on Windows |
+| `--cache-data` | off | Keep decoded float32 samples in RAM; requires workers=0 |
 | `--seed` | 42 | Model initialization and sampling seed |
 | `--rgb-only` | off | Remove albedo and normal features |
 | `--no-augment` | off | Disable random flips (random crops remain) |
@@ -76,6 +77,14 @@ scheduler that halves learning rate after validation stalls. Validation uses
 full scenes, batch size 1, no augmentation, and no gradients. Test files are
 checked for split membership but their pixels are never loaded by training.
 Hyperparameters and checkpoints are selected on validation only.
+
+For larger compressed NPZ datasets, `--cache-data` avoids decompressing the
+same file for each random crop. It caches original arrays, not sampled crops,
+so crops and flips still change during training. All five passes are retained
+as float32: budget about `scenes * H * W * 3 * 5 * 4` bytes for train plus
+validation. The 1,202-scene v2 experiment needs about 4.3 GB for its 1,082
+train/validation scenes. Use only when sufficient RAM is available. Multiple
+workers are disallowed with this option to avoid copying the cache.
 
 L1 is the mean absolute error in log1p radiance. The optional combined loss
 adds `ssim_weight * (1 - SSIM)` after Reinhard tone mapping to [0,1] (without

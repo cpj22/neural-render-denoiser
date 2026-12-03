@@ -41,10 +41,31 @@ def checkpoint_specs(values):
     return result
 
 
-def verify_checkpoint_split(checkpoint, evaluation_splits, data):
+def verify_checkpoint_split(checkpoint, evaluation_splits, data, external_test=False):
     training_manifest = checkpoint.parent / "splits.json"
     if not training_manifest.is_file():
         raise ValueError(f"Missing training split provenance: {training_manifest}")
+    if external_test:
+        # A previous iteration may have entirely different dataset filenames.
+        # Check its manifest without requiring those older pixels in this folder.
+        saved = json.loads(training_manifest.read_text(encoding="utf-8"))
+        if saved.get("version") != 1:
+            raise ValueError("Unsupported checkpoint split manifest version.")
+        seen, groups = set(), {}
+        for split in SPLITS:
+            names = saved.get(split)
+            if not isinstance(names, list) or not names:
+                raise ValueError("Checkpoint split manifest has an empty or invalid group.")
+            for name in names:
+                if not isinstance(name, str) or Path(name).name != name or not name.endswith(".npz") or name in seen:
+                    raise ValueError("Invalid or duplicate filename in checkpoint splits.")
+                seen.add(name)
+            groups[split] = set(names)
+        selected = {p.name for p in evaluation_splits["test"]}
+        overlap = selected & (groups["train"] | groups["val"])
+        if overlap:
+            raise ValueError(f"External test overlaps checkpoint training/validation: {sorted(overlap)[:3]}")
+        return
     training = read_splits(data, training_manifest)
     for split in SPLITS:
         if {p.name for p in training[split]} != {p.name for p in evaluation_splits[split]}:
@@ -132,11 +153,13 @@ def evaluate(args):
         raise FileExistsError(f"Output directory already exists: {out}")
     device = choose_device(args.device)
     splits = read_splits(args.data, args.manifest)
+    if args.external_test and args.split != "test":
+        raise ValueError("--external-test is restricted to a held-out test split.")
     files = splits[args.split]
     specs = checkpoint_specs(args.checkpoint)
     models, model_info = {}, {}
     for name, path in specs.items():
-        verify_checkpoint_split(path, splits, args.data)
+        verify_checkpoint_split(path, splits, args.data, args.external_test)
         models[name] = load_model(path, device)
         model_info[name] = {"checkpoint": str(path), "sha256": sha256(path),
                             "model_config": models[name].config}
@@ -228,6 +251,7 @@ def parse_args(argv=None):
     parser.add_argument("--lpips-net", choices=("alex", "squeeze"), default="alex")
     parser.add_argument("--cache-dir", default="data/metric-cache")
     parser.add_argument("--skip-lpips", action="store_true", help="Report LPIPS as unmeasured; never invent a score")
+    parser.add_argument("--external-test", action="store_true", help="Compare iterations on a common test set; reject training/validation scene overlap")
     return parser.parse_args(argv)
 
 

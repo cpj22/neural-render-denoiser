@@ -127,6 +127,19 @@ class DatasetTests(unittest.TestCase):
             torch.testing.assert_close(batch["noisy"], batch["clean"])
             self.assertTrue(torch.isfinite(batch["input"]).all())
 
+    def test_ram_cache_does_not_freeze_crops_or_modify_samples(self):
+        dataset = DenoisingDataset(self.files, training=True, patch_size=4, cache_data=True)
+        torch.manual_seed(3)
+        first = dataset[0]
+        first["noisy"].fill_(999)
+        torch.manual_seed(3)
+        again = dataset[0]
+        self.assertFalse((again["noisy"] == 999).any())
+        self.assertEqual(len(dataset._cache), 1)
+        torch.manual_seed(9)
+        different = dataset[0]
+        self.assertFalse(torch.equal(again["input"], different["input"]))
+
 
 if __name__ == "__main__":
     unittest.main()
