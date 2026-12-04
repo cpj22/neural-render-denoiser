@@ -1,10 +1,15 @@
-# Data and model weights are too large for GitHub
-data/
+# Generated data and experiment weights are too large for GitHub.
+# Exceptions: data/README.md, the small demo samples, and the final model in models/.
+data/*
+!data/README.md
+!data/samples/
 checkpoints/
 *.exr
 *.npz
+!data/samples/*.npz
 *.pt
 *.pth
+!models/**/*.pt
 # Python / OS clutter
 __pycache__/
 *.pyc

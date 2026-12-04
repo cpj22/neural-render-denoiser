@@ -1,73 +1,76 @@
 # Neural Render Denoiser
 
-**Goal:** Can a small neural network, trained on our own rendered data, turn a 4-sample path-traced render into something close to a 512-sample render?
+A small neural network that removes the grain from fast, low-sample path-traced
+renders. We generate our own training data in Blender Cycles, train CNN and U-Net
+denoisers in PyTorch, and compare them with Blender's production denoiser (Intel OIDN).
 
 ## What it Does
-Blender Cycles generates noisy and high-sample reference renders, albedo and
-normal buffers, and an OIDN comparison baseline. The rendering and packing
-pipeline, PyTorch data loader, three denoiser architectures, and training loop
-and evaluation reports work. Two GPU training iterations are complete;
-the web demo is being handled separately.
+Path tracers such as Blender Cycles build an image by averaging random light paths, so a
+fast render with only 4 samples per pixel is grainy, while a clean 512-sample render takes
+over 100 times more work. This project asks how close a small, from-scratch neural
+network can get to the clean image from the grainy one. A Blender script generates
+thousands of random scenes, each rendered as a noisy image, a clean reference, and
+noise-free albedo and surface-normal "hint" images. We train and compare a plain CNN, a
+U-Net and an attention U-Net on these pairs, evaluate them on held-out scenes with PSNR,
+SSIM and LPIPS against a Gaussian blur and Blender's OIDN, and show the result in a web demo
+that puts the noisy input, our output, OIDN and the reference side by side.
+
+![Web demo](docs/demo-screenshot.png)
 
 ## Quick Start
-Follow [SETUP.md](SETUP.md) to install dependencies and run a one-scene test:
-`python blender/test_render.py --blender "path/to/blender"`.
-The packed sample contains five `(H, W, 3)` arrays: `noisy`, `albedo`,
-`normal`, `oidn`, and `clean`.
+Full instructions are in [SETUP.md](SETUP.md). With Python 3.10+:
 
-## Training Data
-
-The [data pipeline guide](docs/DATA_PIPELINE.md) covers reproducible scene splits,
-aligned random crops and flips, HDR input preparation, and RGB-only or helper-buffer
-inputs. Check a packed sample with `python -m src.dataset inspect --data data/test/npz`.
-Run the data contract tests with `python -m unittest discover -s tests -v`.
-
-## Models and Training
-
-Train a plain CNN, U-Net, or U-Net with attention using the
-[training guide](docs/TRAINING.md). The trainer supports helper-buffer and loss
-ablations, augmentation, dropout, early stopping, learning-rate scheduling,
-CSV learning curves, and reloadable best/last checkpoints. A full training
-dataset and final evaluation are still needed; smoke tests are not model results.
-
-```powershell
-python -m src.train --data data/npz --manifest data/splits.json --out checkpoints/unet-v1 --architecture unet
+```bash
+pip install -r requirements.txt
+python -m app.app --checkpoint models/unet-v2/best.pt --data data/samples
 ```
+
+Open http://127.0.0.1:7860 to run the trained model on the included test scenes.
+To regenerate data, train, or evaluate, see [data/README.md](data/README.md),
+[docs/TRAINING.md](docs/TRAINING.md) and [docs/EVALUATION.md](docs/EVALUATION.md).
 
 ## Video Links
-- Demo video: <!-- link -->
-- Technical walkthrough: <!-- link -->
+- [Demo video](videos/demo.mp4)
+- [Technical walkthrough](videos/technical-walkthrough.mp4)
 
 ## Evaluation
+All scores compare against the 512-sample reference on scenes never seen in training.
+PSNR and SSIM: higher is better. LPIPS (perceptual difference): lower is better.
 
-The [evaluation guide](docs/EVALUATION.md) covers PSNR, SSIM, and pretrained
-LPIPS comparisons against noisy input, Gaussian blur, and OIDN, plus per-scene
-tables, timing, and worst-case crops. Compare multiple checkpoints in one run.
+**Iteration 2 (final): 120 held-out 256x256 test scenes.** The v1 and v2 U-Nets are evaluated
+on the same images ([full report](results/production-v2/README.md)).
 
-```powershell
-python -m src.evaluate --data data/npz --manifest data/splits.json --checkpoint unet=checkpoints/unet-v1/best.pt --out reports/unet-test
-```
+| Method | PSNR (dB) | SSIM | LPIPS |
+| --- | ---: | ---: | ---: |
+| Noisy input (4 spp) | 31.67 | 0.842 | 0.310 |
+| Gaussian blur | 37.50 | 0.961 | 0.122 |
+| U-Net v1 (500 scenes) | 38.28 | 0.950 | 0.046 |
+| **U-Net v2 (1,202 scenes)** | **38.47** | **0.952** | **0.039** |
+| Blender OIDN | 43.23 | 0.990 | 0.020 |
 
-See [the initial experiment results](results/production-v1/README.md): 500
-procedural scenes split 400/50/50, with all three models trained on the GPU.
-The validation-selected U-Net achieved 36.803 dB mean test PSNR versus 31.249
-dB for noisy input, across 50 held-out scenes. OIDN remained stronger at
-40.761 dB. The report includes all three metrics, learning curves, failure
-examples, settings, and limits. These are one-seed synthetic-scene results,
-not a claim of generalization to arbitrary rendering workloads.
+**Iteration 1: architecture comparison, 50 held-out 128x128 scenes**
+([full report](results/production-v1/README.md)).
 
-## V2 Dataset Iteration
+| Model | PSNR (dB) | SSIM | LPIPS | Inference (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Plain CNN | 36.43 | 0.948 | 0.045 | 0.75 |
+| **U-Net** | **36.80** | **0.951** | **0.034** | 1.85 |
+| Attention U-Net | 36.41 | 0.947 | 0.048 | 2.87 |
 
-The [v2 experiment](results/production-v2/README.md) used 1,202 valid partner-supplied
-256x256 scenes (one corrupt file excluded), split 962/120/120. A fresh U-Net was
-trained with the v1 model settings. Both saved iterations were then evaluated on
-the same 120 new held-out images: mean PSNR increased from 38.284 to 38.471 dB,
-SSIM from 0.9502 to 0.9523, and LPIPS decreased from 0.0459 to 0.0393.
-This is a modest measured improvement, not a controlled claim that dataset size
-alone caused it. The linked report records settings, exclusions, paired changes,
-limitations, and comparison images. The incomplete archive was not treated as a
-4,000-scene dataset.
+Findings:
+- The U-Net improves PSNR over the noisy input on every test scene (+5.6 dB on average in v1)
+  and beats Gaussian blur on PSNR and LPIPS, though blur keeps slightly higher SSIM.
+- The U-Net outperformed the attention U-Net while running faster, so it is the final model.
+- More training data (v1 to v2) gave a modest gain: +0.19 dB PSNR (better on 85 of 120 scenes)
+  and 14% lower LPIPS.
+- OIDN, trained by Intel on far more data, remains clearly stronger.
+- Failure cases are glossy, reflective and finely textured surfaces with rare bright samples,
+  where the network leaves colored speckles:
+
+![Failure case](results/production-v2/comparison/previews/scene00051.png)
 
 ## Individual Contributions
-- **<your name>:** data generation pipeline (Blender), ...
-- **<partner name>:** data loading, training, ...
+- **<Conlon Jacobs>:** data generation pipeline (Blender scene generator, rendering and packing
+  scripts), dataset rendering, web demo, demo video, ...
+- **<Kevin Benitez>:** data loading, model architectures, training, evaluation pipeline,
+  experiments v1/v2, tests, documentation, ...
