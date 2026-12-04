@@ -70,7 +70,8 @@ Findings:
 ![Failure case](results/production-v2/comparison/previews/scene00051.png)
 
 ## Individual Contributions
-- **<Conlon Jacobs>:** data generation pipeline (Blender scene generator, rendering and packing
-  scripts), dataset rendering, web demo, demo video, ...
-- **<Kevin Benitez>:** data loading, model architectures, training, evaluation pipeline,
+- Conlon Jacobs: project setup and repository structure; Blender data-generation
+  pipeline (procedural scene generator, rendering, and packing scripts); rendered the
+  v2 training dataset; Gradio web demo; README, data and model documentation; demo video.
+- Kevin Benitez: data loading, model architectures, training, evaluation pipeline,
   experiments v1/v2, tests, documentation, ...
