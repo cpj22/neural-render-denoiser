@@ -73,5 +73,11 @@ Findings:
 - Conlon Jacobs: project setup and repository structure; Blender data-generation
   pipeline (procedural scene generator, rendering, and packing scripts); rendered the
   v2 training dataset; Gradio web demo; README, data and model documentation; demo video.
-- Kevin Benitez: data loading, model architectures, training, evaluation pipeline,
-  experiments v1/v2, tests, documentation, ...
+- Kevin Benitez: responsible for the ML pipeline and experiment workflow, with
+  AI assistance documented in [ATTRIBUTION.md](ATTRIBUTION.md): scene-level data
+  splits, aligned crops/augmentation and HDR input preparation; CNN, U-Net and
+  attention U-Net models; training, checkpointing and evaluation against baselines;
+  v1 dataset generation and GPU experiments; v2 training on the valid partner-supplied
+  scenes and the common-test v1/v2 comparison; automated tests, results tables,
+  learning curves, error-analysis examples and reproduction instructions.
+  Technical walkthrough video: in preparation.
