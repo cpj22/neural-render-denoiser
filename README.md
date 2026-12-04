@@ -31,7 +31,7 @@ To regenerate data, train, or evaluate, see [data/README.md](data/README.md),
 
 ## Video Links
 - [Demo video](videos/demo.mp4)
-- [Technical walkthrough](videos/technical-walkthrough.mp4)
+- [Technical walkthrough](videos/technical-walkthrough.webm)
 
 ## Evaluation
 All scores compare against the 512-sample reference on scenes never seen in training.
@@ -80,4 +80,4 @@ Findings:
   v1 dataset generation and GPU experiments; v2 training on the valid partner-supplied
   scenes and the common-test v1/v2 comparison; automated tests, results tables,
   learning curves, error-analysis examples and reproduction instructions.
-  Technical walkthrough video: in preparation.
+  Technical walkthrough video: recorded and included above.
